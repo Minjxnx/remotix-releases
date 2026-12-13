@@ -1,0 +1,64 @@
+{
+  "repo": "Minjxnx/remotix-releases",
+  "updated_at": "2026-12-13T08:31:43Z",
+  "default_channel": "nightly",
+  "stable": null,
+  "nightly": {
+    "version": "0.1.0+f69f5cb",
+    "tag": "latest-build",
+    "channel": "nightly",
+    "notes": "Remotix Main Branch Build (0.1.0+f69f5cb, commit f69f5cb) with Windows, Linux, and macOS binaries + SHA256SUMS.txt.",
+    "pub_date": "2026-12-13T08:31:43Z",
+    "repo": "Minjxnx/remotix-releases",
+    "platforms": {
+      "windows-x86_64": {
+        "url": "https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Windows-x64-Setup.exe",
+        "sha256": "c9c4e9f8cd575b2cb56a84e1a56f548cedfce07f1273ca3315b46896e780471e",
+        "size": 3958881,
+        "filename": "Remotix-Windows-x64-Setup.exe"
+      },
+      "windows-x86_64-portable": {
+        "url": "https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Windows-x64-Portable.exe",
+        "sha256": "bfe31f90d9404ad44d47dec4d7f6524ed4956ca38dea4480b2d93ca4fb29d821",
+        "size": 16409088,
+        "filename": "Remotix-Windows-x64-Portable.exe"
+      },
+      "windows-x86_64-service": {
+        "url": "https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Windows-x64-Service.exe",
+        "sha256": "30e5f8ac401189539e97f963eff855a911c643ac3353bd56a09213e21c3afd89",
+        "size": 1242112,
+        "filename": "Remotix-Windows-x64-Service.exe"
+      },
+      "linux-x86_64-appimage": {
+        "url": "https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Linux-x86_64.AppImage",
+        "sha256": "c763f287a107b0b00999dc313205417f334138378c937fc80c2c41547e6e2ce4",
+        "size": 86157816,
+        "filename": "Remotix-Linux-x86_64.AppImage"
+      },
+      "linux-x86_64-deb": {
+        "url": "https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Linux-amd64.deb",
+        "sha256": "879e84a9e45578db8204cc797681ea875c30fba1e4c4355cd5c7e70606b87d25",
+        "size": 8468656,
+        "filename": "Remotix-Linux-amd64.deb"
+      },
+      "linux-x86_64": {
+        "url": "https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Linux-x86_64.tar.gz",
+        "sha256": "a838c6460e09b07fc69dbd893f2d8ac0728839a932d5e88687766016e1481fa4",
+        "size": 8174576,
+        "filename": "Remotix-Linux-x86_64.tar.gz"
+      },
+      "darwin-universal": {
+        "url": "https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-macOS-Universal.dmg",
+        "sha256": "e55814df0e18b92894301f38eea0c48122624660ba2415c092746c9b3d424c87",
+        "size": 11913136,
+        "filename": "Remotix-macOS-Universal.dmg"
+      },
+      "darwin-universal-tar": {
+        "url": "https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-macOS-Universal.app.tar.gz",
+        "sha256": "bb8437cf35ed832be5e3322c7578554b620b6e724aad73b2c42e11b0a49c025c",
+        "size": 11870257,
+        "filename": "Remotix-macOS-Universal.app.tar.gz"
+      }
+    }
+  }
+}

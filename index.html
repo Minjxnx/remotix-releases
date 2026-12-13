@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download Remotix — Cross-Platform Remote Desktop (0.1.0+f69f5cb)</title>
+  <meta name="description" content="Download the latest Remotix installers for Windows, macOS, and Linux with SHA-256 verification." />
+  <style>
+    :root {
+      --bg: #080c14;
+      --panel: #111827;
+      --panel-alt: #162033;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #ef4444;
+      --accent-hover: #dc2626;
+      --green: #10b981;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top center, rgba(239, 68, 68, 0.14), transparent 46%), var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      box-shadow: 0 8px 24px rgba(239, 68, 68, 0.35);
+    }
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero {
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.96), rgba(15, 23, 42, 0.88));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 34px;
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1.25fr 0.95fr;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 24px; }
+    }
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+    .badge.ok {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+    .lead {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .channel-switch {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+    .channel-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .channel-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .channel-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .primary-box {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      padding: 13px 18px;
+      font-size: 15px;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .btn-download {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fecaca;
+      flex: 1;
+    }
+    .btn-download:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-ghost {
+      font-size: 12px;
+      padding: 8px 11px;
+    }
+    .meta-line {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .filter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 26px 0 16px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: #0f172a;
+      border-color: #fff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .asset-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .asset-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .os-pill, .size-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+    }
+    .asset-card h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+    .asset-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      min-height: 40px;
+    }
+    .asset-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sha-preview {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      background: rgba(0, 0, 0, 0.28);
+      padding: 6px 8px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .notes-box {
+      margin-top: 28px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .notes-box h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+    }
+    pre.verify {
+      background: #05080f;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #cbd5e1;
+      overflow-x: auto;
+    }
+    footer {
+      margin-top: 34px;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="brand-mark">R</span>
+        <span>Remotix</span>
+      </div>
+      <nav class="nav-links">
+        <a class="btn btn-ghost" href="./latest.json">latest.json</a>
+        <a class="btn btn-ghost" href="./SHA256SUMS.txt">SHA256SUMS.txt</a>
+        <a class="btn btn-ghost" href="https://github.com/Minjxnx/remotix-releases/releases" target="_blank" rel="noopener">All GitHub Releases</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="badge-row">
+          <span class="badge ok" id="hero-version-badge">Version 0.1.0+f69f5cb</span>
+          <span class="badge" id="hero-tag-badge">Tag: latest-build</span>
+        </div>
+        <h1>Fast, Zero-Trust Cross-OS Remote Desktop</h1>
+        <p class="lead">
+          Control Windows, macOS, and Linux desktops with end-to-end ChaCha20-Poly1305 encryption,
+          multi-monitor scancode injection, LAN discovery, clipboard sync, and 64 KB chunked file transfer.
+        </p>
+        <div class="channel-switch" role="tablist" aria-label="Release channel">
+          <button class="channel-btn" id="ch-stable" type="button">Stable Release</button>
+          <button class="channel-btn" id="ch-nightly" type="button">Main Branch Build</button>
+        </div>
+        <div class="meta-line">
+          <span id="hero-notes">Remotix Main Branch Build (0.1.0+f69f5cb, commit f69f5cb) with Windows, Linux, and macOS binaries + SHA256SUMS.txt.</span>
+          <span id="hero-date">Published: 2026-12-13T08:31:43Z</span>
+        </div>
+      </div>
+
+      <div class="primary-box">
+        <div>
+          <div class="meta-line" style="margin-bottom:8px;">
+            <span id="detected-os-label">Detected OS: Detecting...</span>
+          </div>
+          <h2 id="primary-title" style="margin:0 0 6px;font-size:20px;">Download Latest Installer</h2>
+          <p id="primary-subtitle" class="asset-desc" style="min-height:0;margin-bottom:14px;">
+            Recommended installer automatically updates via latest.json checks.
+          </p>
+        </div>
+        <a id="primary-download-btn" class="btn btn-primary" href="#all-downloads">Download Remotix</a>
+        <div class="meta-line" id="primary-meta">
+          <span>SHA-256 verified</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="all-downloads">
+      <div class="filter-row">
+        <h2 style="margin:0;font-size:20px;">All Platforms &amp; Installers</h2>
+        <div class="tabs" role="tablist" aria-label="Filter by OS">
+          <button class="tab-btn active" data-filter="all" type="button">All OSes</button>
+          <button class="tab-btn" data-filter="windows" type="button">Windows</button>
+          <button class="tab-btn" data-filter="macos" type="button">macOS</button>
+          <button class="tab-btn" data-filter="linux" type="button">Linux</button>
+        </div>
+      </div>
+
+      <div class="grid" id="asset-grid">
+        
+            <article class="asset-card" data-key="windows-x86_64">
+              <div class="asset-head">
+                <span class="os-pill">Windows</span>
+                <span class="size-pill">3.8 MB</span>
+              </div>
+              <h3>NSIS Installer (.exe)</h3>
+              <p class="asset-desc">Recommended Windows x64 installer with shortcuts and optional service hooks.</p>
+              <div class="asset-actions">
+                <a class="btn btn-download" href="https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Windows-x64-Setup.exe" rel="noopener">Download Remotix-Windows-x64-Setup.exe</a>
+                <button class="btn btn-ghost copy-sha" type="button" data-sha="c9c4e9f8cd575b2cb56a84e1a56f548cedfce07f1273ca3315b46896e780471e">Copy SHA-256</button>
+              </div>
+              <code class="sha-preview">c9c4e9f8cd575b2c...e780471e</code>
+            </article>
+            
+
+            <article class="asset-card" data-key="windows-x86_64-portable">
+              <div class="asset-head">
+                <span class="os-pill">Windows</span>
+                <span class="size-pill">15.6 MB</span>
+              </div>
+              <h3>Portable Single Executable (.exe)</h3>
+              <p class="asset-desc">Zero-install standalone executable for quick ad-hoc sessions.</p>
+              <div class="asset-actions">
+                <a class="btn btn-download" href="https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Windows-x64-Portable.exe" rel="noopener">Download Remotix-Windows-x64-Portable.exe</a>
+                <button class="btn btn-ghost copy-sha" type="button" data-sha="bfe31f90d9404ad44d47dec4d7f6524ed4956ca38dea4480b2d93ca4fb29d821">Copy SHA-256</button>
+              </div>
+              <code class="sha-preview">bfe31f90d9404ad4...fb29d821</code>
+            </article>
+            
+
+            <article class="asset-card" data-key="windows-x86_64-service">
+              <div class="asset-head">
+                <span class="os-pill">Windows</span>
+                <span class="size-pill">1.2 MB</span>
+              </div>
+              <h3>Session-0 Service Binary (.exe)</h3>
+              <p class="asset-desc">Enables SYSTEM privilege UAC, lock screen control, and Ctrl+Alt+Del (SendSAS).</p>
+              <div class="asset-actions">
+                <a class="btn btn-download" href="https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Windows-x64-Service.exe" rel="noopener">Download Remotix-Windows-x64-Service.exe</a>
+                <button class="btn btn-ghost copy-sha" type="button" data-sha="30e5f8ac401189539e97f963eff855a911c643ac3353bd56a09213e21c3afd89">Copy SHA-256</button>
+              </div>
+              <code class="sha-preview">30e5f8ac40118953...1c3afd89</code>
+            </article>
+            
+
+            <article class="asset-card" data-key="linux-x86_64-appimage">
+              <div class="asset-head">
+                <span class="os-pill">Linux</span>
+                <span class="size-pill">82.2 MB</span>
+              </div>
+              <h3>Portable AppImage (x86_64)</h3>
+              <p class="asset-desc">Built on ubuntu-22.04 for broad glibc compatibility across Linux distros.</p>
+              <div class="asset-actions">
+                <a class="btn btn-download" href="https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Linux-x86_64.AppImage" rel="noopener">Download Remotix-Linux-x86_64.AppImage</a>
+                <button class="btn btn-ghost copy-sha" type="button" data-sha="c763f287a107b0b00999dc313205417f334138378c937fc80c2c41547e6e2ce4">Copy SHA-256</button>
+              </div>
+              <code class="sha-preview">c763f287a107b0b0...7e6e2ce4</code>
+            </article>
+            
+
+            <article class="asset-card" data-key="linux-x86_64-deb">
+              <div class="asset-head">
+                <span class="os-pill">Linux</span>
+                <span class="size-pill">8.1 MB</span>
+              </div>
+              <h3>Debian / Ubuntu Package (.deb)</h3>
+              <p class="asset-desc">System package with desktop integration (`sudo apt install ./Remotix-Linux-amd64.deb`).</p>
+              <div class="asset-actions">
+                <a class="btn btn-download" href="https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Linux-amd64.deb" rel="noopener">Download Remotix-Linux-amd64.deb</a>
+                <button class="btn btn-ghost copy-sha" type="button" data-sha="879e84a9e45578db8204cc797681ea875c30fba1e4c4355cd5c7e70606b87d25">Copy SHA-256</button>
+              </div>
+              <code class="sha-preview">879e84a9e45578db...06b87d25</code>
+            </article>
+            
+
+            <article class="asset-card" data-key="linux-x86_64">
+              <div class="asset-head">
+                <span class="os-pill">Linux</span>
+                <span class="size-pill">7.8 MB</span>
+              </div>
+              <h3>Binary Archive (.tar.gz)</h3>
+              <p class="asset-desc">Standalone Linux archive for custom packaging or headless scripting.</p>
+              <div class="asset-actions">
+                <a class="btn btn-download" href="https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Linux-x86_64.tar.gz" rel="noopener">Download Remotix-Linux-x86_64.tar.gz</a>
+                <button class="btn btn-ghost copy-sha" type="button" data-sha="a838c6460e09b07fc69dbd893f2d8ac0728839a932d5e88687766016e1481fa4">Copy SHA-256</button>
+              </div>
+              <code class="sha-preview">a838c6460e09b07f...e1481fa4</code>
+            </article>
+            
+
+            <article class="asset-card" data-key="darwin-universal">
+              <div class="asset-head">
+                <span class="os-pill">macOS</span>
+                <span class="size-pill">11.4 MB</span>
+              </div>
+              <h3>Universal Disk Image (.dmg)</h3>
+              <p class="asset-desc">Supports Apple Silicon (M-series) &amp; Intel Macs in one universal package.</p>
+              <div class="asset-actions">
+                <a class="btn btn-download" href="https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-macOS-Universal.dmg" rel="noopener">Download Remotix-macOS-Universal.dmg</a>
+                <button class="btn btn-ghost copy-sha" type="button" data-sha="e55814df0e18b92894301f38eea0c48122624660ba2415c092746c9b3d424c87">Copy SHA-256</button>
+              </div>
+              <code class="sha-preview">e55814df0e18b928...3d424c87</code>
+            </article>
+            
+
+            <article class="asset-card" data-key="darwin-universal-tar">
+              <div class="asset-head">
+                <span class="os-pill">macOS</span>
+                <span class="size-pill">11.3 MB</span>
+              </div>
+              <h3>App Bundle Archive (.app.tar.gz)</h3>
+              <p class="asset-desc">Compressed Remotix.app bundle ready for extraction or updater flows.</p>
+              <div class="asset-actions">
+                <a class="btn btn-download" href="https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-macOS-Universal.app.tar.gz" rel="noopener">Download Remotix-macOS-Universal.app.tar.gz</a>
+                <button class="btn btn-ghost copy-sha" type="button" data-sha="bb8437cf35ed832be5e3322c7578554b620b6e724aad73b2c42e11b0a49c025c">Copy SHA-256</button>
+              </div>
+              <code class="sha-preview">bb8437cf35ed832b...a49c025c</code>
+            </article>
+            
+      </div>
+    </section>
+
+    <section class="notes-box">
+      <h2>Verify Checksums &amp; First-Launch Notes</h2>
+      <p class="asset-desc" style="min-height:0;margin-bottom:10px;">
+        Unsigned CI builds may prompt OS Gatekeeper/SmartScreen checks. Verify downloads with SHA-256:
+      </p>
+      <pre class="verify">curl -fsSLO https://minjxnx.github.io/remotix-releases/SHA256SUMS.txt
+sha256sum -c --ignore-missing SHA256SUMS.txt
+# macOS Gatekeeper quarantine removal (until Apple Developer notarization secret is set):
+xattr -cr /Applications/Remotix.app</pre>
+    </section>
+
+    <footer>
+      <span>Remotix Public Distribution Portal — Auto-updated on every release push.</span>
+      <span id="sync-status">Loaded release manifest (0.1.0+f69f5cb)</span>
+    </footer>
+  </div>
+
+  <script>
+    const ARTIFACTS = [{"key": "windows-x86_64", "filename": "Remotix-Windows-x64-Setup.exe", "os": "Windows", "label": "NSIS Installer (.exe)", "description": "Recommended Windows x64 installer with shortcuts and optional service hooks.", "group": "windows"}, {"key": "windows-x86_64-portable", "filename": "Remotix-Windows-x64-Portable.exe", "os": "Windows", "label": "Portable Single Executable (.exe)", "description": "Zero-install standalone executable for quick ad-hoc sessions.", "group": "windows"}, {"key": "windows-x86_64-service", "filename": "Remotix-Windows-x64-Service.exe", "os": "Windows", "label": "Session-0 Service Binary (.exe)", "description": "Enables SYSTEM privilege UAC, lock screen control, and Ctrl+Alt+Del (SendSAS).", "group": "windows"}, {"key": "linux-x86_64-appimage", "filename": "Remotix-Linux-x86_64.AppImage", "os": "Linux", "label": "Portable AppImage (x86_64)", "description": "Built on ubuntu-22.04 for broad glibc compatibility across Linux distros.", "group": "linux"}, {"key": "linux-x86_64-deb", "filename": "Remotix-Linux-amd64.deb", "os": "Linux", "label": "Debian / Ubuntu Package (.deb)", "description": "System package with desktop integration (`sudo apt install ./Remotix-Linux-amd64.deb`).", "group": "linux"}, {"key": "linux-x86_64", "filename": "Remotix-Linux-x86_64.tar.gz", "os": "Linux", "label": "Binary Archive (.tar.gz)", "description": "Standalone Linux archive for custom packaging or headless scripting.", "group": "linux"}, {"key": "darwin-universal", "filename": "Remotix-macOS-Universal.dmg", "os": "macOS", "label": "Universal Disk Image (.dmg)", "description": "Supports Apple Silicon (M-series) & Intel Macs in one universal package.", "group": "macos"}, {"key": "darwin-universal-tar", "filename": "Remotix-macOS-Universal.app.tar.gz", "os": "macOS", "label": "App Bundle Archive (.app.tar.gz)", "description": "Compressed Remotix.app bundle ready for extraction or updater flows.", "group": "macos"}];
+    let channelsData = {"repo": "Minjxnx/remotix-releases", "updated_at": "2026-12-13T08:31:43Z", "default_channel": "nightly", "stable": null, "nightly": {"version": "0.1.0+f69f5cb", "tag": "latest-build", "channel": "nightly", "notes": "Remotix Main Branch Build (0.1.0+f69f5cb, commit f69f5cb) with Windows, Linux, and macOS binaries + SHA256SUMS.txt.", "pub_date": "2026-12-13T08:31:43Z", "repo": "Minjxnx/remotix-releases", "platforms": {"windows-x86_64": {"url": "https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Windows-x64-Setup.exe", "sha256": "c9c4e9f8cd575b2cb56a84e1a56f548cedfce07f1273ca3315b46896e780471e", "size": 3958881, "filename": "Remotix-Windows-x64-Setup.exe"}, "windows-x86_64-portable": {"url": "https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Windows-x64-Portable.exe", "sha256": "bfe31f90d9404ad44d47dec4d7f6524ed4956ca38dea4480b2d93ca4fb29d821", "size": 16409088, "filename": "Remotix-Windows-x64-Portable.exe"}, "windows-x86_64-service": {"url": "https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Windows-x64-Service.exe", "sha256": "30e5f8ac401189539e97f963eff855a911c643ac3353bd56a09213e21c3afd89", "size": 1242112, "filename": "Remotix-Windows-x64-Service.exe"}, "linux-x86_64-appimage": {"url": "https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Linux-x86_64.AppImage", "sha256": "c763f287a107b0b00999dc313205417f334138378c937fc80c2c41547e6e2ce4", "size": 86157816, "filename": "Remotix-Linux-x86_64.AppImage"}, "linux-x86_64-deb": {"url": "https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Linux-amd64.deb", "sha256": "879e84a9e45578db8204cc797681ea875c30fba1e4c4355cd5c7e70606b87d25", "size": 8468656, "filename": "Remotix-Linux-amd64.deb"}, "linux-x86_64": {"url": "https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Linux-x86_64.tar.gz", "sha256": "a838c6460e09b07fc69dbd893f2d8ac0728839a932d5e88687766016e1481fa4", "size": 8174576, "filename": "Remotix-Linux-x86_64.tar.gz"}, "darwin-universal": {"url": "https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-macOS-Universal.dmg", "sha256": "e55814df0e18b92894301f38eea0c48122624660ba2415c092746c9b3d424c87", "size": 11913136, "filename": "Remotix-macOS-Universal.dmg"}, "darwin-universal-tar": {"url": "https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-macOS-Universal.app.tar.gz", "sha256": "bb8437cf35ed832be5e3322c7578554b620b6e724aad73b2c42e11b0a49c025c", "size": 11870257, "filename": "Remotix-macOS-Universal.app.tar.gz"}}}};
+    let currentChannel = channelsData.default_channel || (channelsData.stable ? "stable" : "nightly");
+    let osFilter = "all";
+
+    function detectPlatform() {
+      const ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.userAgent || "";
+      const lower = ua.toLowerCase();
+      if (lower.includes("win")) return { group: "windows", label: "Windows (x64)", key: "windows-x86_64" };
+      if (lower.includes("mac")) return { group: "macos", label: "macOS (Apple Silicon & Intel)", key: "darwin-universal" };
+      return { group: "linux", label: "Linux (x86_64)", key: "linux-x86_64-appimage" };
+    }
+
+    function fmtBytes(bytes) {
+      let v = Number(bytes) || 0;
+      const units = ["B", "KB", "MB", "GB"];
+      let idx = 0;
+      while (v >= 1024 && idx < units.length - 1) {
+        v /= 1024;
+        idx += 1;
+      }
+      return (idx === 0 ? v.toFixed(0) : v.toFixed(1)) + " " + units[idx];
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function render() {
+      const rel = channelsData[currentChannel] || channelsData.nightly || channelsData.stable;
+      if (!rel) return;
+
+      document.getElementById("hero-version-badge").textContent = "Version " + rel.version;
+      document.getElementById("hero-tag-badge").textContent = "Tag: " + rel.tag;
+      document.getElementById("hero-notes").textContent = rel.notes || "";
+      document.getElementById("hero-date").textContent = "Published: " + (rel.pub_date || "");
+
+      const btnStable = document.getElementById("ch-stable");
+      const btnNightly = document.getElementById("ch-nightly");
+      btnStable.disabled = !channelsData.stable;
+      btnNightly.disabled = !channelsData.nightly;
+      btnStable.textContent = channelsData.stable ? "Stable (" + channelsData.stable.version + ")" : "Stable (No tag yet)";
+      btnNightly.textContent = channelsData.nightly ? "Main Build (" + channelsData.nightly.version + ")" : "Main Branch Build";
+      btnStable.classList.toggle("active", currentChannel === "stable");
+      btnNightly.classList.toggle("active", currentChannel === "nightly");
+
+      const detected = detectPlatform();
+      document.getElementById("detected-os-label").textContent = "Detected OS: " + detected.label;
+      const primaryAsset = (rel.platforms && rel.platforms[detected.key]) || null;
+      const primaryMeta = ARTIFACTS.find((a) => a.key === detected.key);
+      const primaryBtn = document.getElementById("primary-download-btn");
+      if (primaryAsset && primaryMeta) {
+        document.getElementById("primary-title").textContent = primaryMeta.os + " — " + primaryMeta.label;
+        document.getElementById("primary-subtitle").textContent = primaryMeta.description;
+        primaryBtn.href = primaryAsset.url;
+        primaryBtn.textContent = "Download " + (primaryAsset.filename || primaryMeta.filename) + " (" + fmtBytes(primaryAsset.size) + ")";
+        document.getElementById("primary-meta").innerHTML =
+          "<span>SHA-256: <code>" + esc(primaryAsset.sha256.slice(0, 16)) + "...</code></span>" +
+          "<span>Release: " + esc(rel.tag) + "</span>";
+      }
+
+      const grid = document.getElementById("asset-grid");
+      const cards = [];
+      for (const meta of ARTIFACTS) {
+        if (osFilter !== "all" && meta.group !== osFilter) continue;
+        const item = rel.platforms && rel.platforms[meta.key];
+        if (!item) continue;
+        const fname = item.filename || meta.filename;
+        cards.push(
+          '<article class="asset-card">' +
+            '<div class="asset-head">' +
+              '<span class="os-pill">' + esc(meta.os) + '</span>' +
+              '<span class="size-pill">' + esc(fmtBytes(item.size)) + '</span>' +
+            '</div>' +
+            '<h3>' + esc(meta.label) + '</h3>' +
+            '<p class="asset-desc">' + esc(meta.description) + '</p>' +
+            '<div class="asset-actions">' +
+              '<a class="btn btn-download" href="' + esc(item.url) + '" rel="noopener">Download ' + esc(fname) + '</a>' +
+              '<button class="btn btn-ghost copy-sha" type="button" data-sha="' + esc(item.sha256) + '">Copy SHA-256</button>' +
+            '</div>' +
+            '<code class="sha-preview">' + esc(item.sha256.slice(0, 16) + "..." + item.sha256.slice(-8)) + '</code>' +
+          '</article>'
+        );
+      }
+      grid.innerHTML = cards.join("");
+      wireCopyButtons();
+    }
+
+    function wireCopyButtons() {
+      document.querySelectorAll(".copy-sha").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const sha = btn.getAttribute("data-sha");
+          if (!sha || !navigator.clipboard) return;
+          try {
+            await navigator.clipboard.writeText(sha);
+            const old = btn.textContent;
+            btn.textContent = "Copied!";
+            setTimeout(() => { btn.textContent = old; }, 1400);
+          } catch (_) {}
+        });
+      });
+    }
+
+    document.getElementById("ch-stable").addEventListener("click", () => {
+      if (channelsData.stable) { currentChannel = "stable"; render(); }
+    });
+    document.getElementById("ch-nightly").addEventListener("click", () => {
+      if (channelsData.nightly) { currentChannel = "nightly"; render(); }
+    });
+    document.querySelectorAll(".tab-btn").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        osFilter = tab.getAttribute("data-filter") || "all";
+        document.querySelectorAll(".tab-btn").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        render();
+      });
+    });
+
+    render();
+
+    fetch("./channels.json?ts=" + Date.now())
+      .then((res) => (res.ok ? res.json() : null))
+      .then((fresh) => {
+        if (!fresh) return;
+        channelsData = fresh;
+        currentChannel = fresh.default_channel || (fresh.stable ? "stable" : "nightly");
+        render();
+        const active = channelsData[currentChannel] || channelsData.nightly || channelsData.stable;
+        if (active) {
+          document.getElementById("sync-status").textContent = "Synced live manifest (" + active.version + ")";
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
