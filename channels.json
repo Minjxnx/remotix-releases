@@ -1,7 +1,7 @@
 {
   "repo": "Minjxnx/remotix-releases",
   "updated_at": "2026-12-13T08:31:43Z",
-  "default_channel": "nightly",
+  "default_channel": "stable",
   "stable": null,
   "nightly": {
     "version": "0.1.0+f69f5cb",
