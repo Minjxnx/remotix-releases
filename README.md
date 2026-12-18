@@ -1,24 +1,24 @@
 # Remotix — Zero-Trust Cross-Platform Remote Desktop
 
 > **Download Portal:** **[https://minjxnx.github.io/remotix-releases/](https://minjxnx.github.io/remotix-releases/)**  
-> **Active Release:** `0.1.0+4e48e75` (`latest-build`) · **Published:** `2026-12-18T10:31:21Z`
+> **Active Release:** `0.1.0+23fb913` (`latest-build`) · **Published:** `2026-12-18T17:40:49Z`
 
 **Remotix** is a fast, lightweight remote desktop application (inspired by AnyDesk and RustDesk) engineered with **Rust, Tauri v2, and React/TypeScript**. It lets you securely view and control desktops across **Windows**, **macOS**, and **Linux** over your local network or behind NAT/firewalls using end-to-end encryption.
 
 ---
 
-## Download Latest Installers (`0.1.0+4e48e75`)
+## Download Latest Installers (`0.1.0+23fb913`)
 
 | Operating System | Package Type | Size | Download Link | SHA-256 (Prefix) |
 | :--- | :--- | :--- | :--- | :--- |
-| **Windows** | NSIS Installer (.exe) | 3.9 MB | [`Remotix-Windows-x64-Setup.exe`](https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Windows-x64-Setup.exe) | `95c90a95bab9...` |
-| **Windows** | Portable Single Executable (.exe) | 16.1 MB | [`Remotix-Windows-x64-Portable.exe`](https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Windows-x64-Portable.exe) | `824c4614c556...` |
-| **Windows** | Session-0 Service Binary (.exe) | 1.2 MB | [`Remotix-Windows-x64-Service.exe`](https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Windows-x64-Service.exe) | `dcdd1e665d44...` |
-| **Linux** | Portable AppImage (x86_64) | 82.9 MB | [`Remotix-Linux-x86_64.AppImage`](https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Linux-x86_64.AppImage) | `e17cd9d6d855...` |
-| **Linux** | Debian / Ubuntu Package (.deb) | 8.9 MB | [`Remotix-Linux-amd64.deb`](https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Linux-amd64.deb) | `f7f4a485c524...` |
-| **Linux** | Binary Archive (.tar.gz) | 8.6 MB | [`Remotix-Linux-x86_64.tar.gz`](https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Linux-x86_64.tar.gz) | `e9e2674ed696...` |
-| **macOS** | Universal Disk Image (.dmg) | 11.8 MB | [`Remotix-macOS-Universal.dmg`](https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-macOS-Universal.dmg) | `3dd5542638d0...` |
-| **macOS** | App Bundle Archive (.app.tar.gz) | 11.8 MB | [`Remotix-macOS-Universal.app.tar.gz`](https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-macOS-Universal.app.tar.gz) | `3eaf398f81f7...` |
+| **Windows** | NSIS Installer (.exe) | 3.9 MB | [`Remotix-Windows-x64-Setup.exe`](https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Windows-x64-Setup.exe) | `35bf3d308f03...` |
+| **Windows** | Portable Single Executable (.exe) | 16.1 MB | [`Remotix-Windows-x64-Portable.exe`](https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Windows-x64-Portable.exe) | `425adbd988ef...` |
+| **Windows** | Session-0 Service Binary (.exe) | 1.2 MB | [`Remotix-Windows-x64-Service.exe`](https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Windows-x64-Service.exe) | `ed45bb8563aa...` |
+| **Linux** | Portable AppImage (x86_64) | 82.9 MB | [`Remotix-Linux-x86_64.AppImage`](https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Linux-x86_64.AppImage) | `77c5b91629a6...` |
+| **Linux** | Debian / Ubuntu Package (.deb) | 8.9 MB | [`Remotix-Linux-amd64.deb`](https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Linux-amd64.deb) | `90a043beda24...` |
+| **Linux** | Binary Archive (.tar.gz) | 8.6 MB | [`Remotix-Linux-x86_64.tar.gz`](https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-Linux-x86_64.tar.gz) | `62a5a0a8b0e5...` |
+| **macOS** | Universal Disk Image (.dmg) | 11.8 MB | [`Remotix-macOS-Universal.dmg`](https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-macOS-Universal.dmg) | `641f1d6de315...` |
+| **macOS** | App Bundle Archive (.app.tar.gz) | 11.8 MB | [`Remotix-macOS-Universal.app.tar.gz`](https://github.com/Minjxnx/remotix-releases/releases/download/latest-build/Remotix-macOS-Universal.app.tar.gz) | `c29b55c11f7d...` |
 | **Integrity & Updates** | Checksums + JSON Manifest | — | [`SHA256SUMS.txt`](https://minjxnx.github.io/remotix-releases/SHA256SUMS.txt) · [`latest.json`](https://minjxnx.github.io/remotix-releases/latest.json) | Full hashes inside |
 
 Or use the **OS-auto-detecting Download Webpage** at **[https://minjxnx.github.io/remotix-releases/](https://minjxnx.github.io/remotix-releases/)**.
